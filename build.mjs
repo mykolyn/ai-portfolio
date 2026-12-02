@@ -372,6 +372,10 @@ for (const f of fs.readdirSync(path.join(SRC, "pages"))) {
       current: name === "index" ? "" : `${name}/`,
       urlPath,
       scripts: data.scripts ? asList(data.scripts).map((s) => `<script type="module" src="${base}assets/js/${s}"></script>`).join("\n") : "",
+      extraHead: [
+        data.fontUrl ? `<link href="${data.fontUrl}" rel="stylesheet">` : "",
+        ...asList(data.styles).map((c) => `<link rel="stylesheet" href="${base}assets/css/${c}">`),
+      ].join("\n  "),
     })
   );
 }
@@ -429,6 +433,19 @@ posts.forEach((p, idx) => {
   );
 });
 
+// Search index for the in-browser search demo: one entry per page, split into passages.
+const stripTags = (h) =>
+  h.replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const passages = (html) =>
+  [...html.matchAll(/<(p|li|h2|h3|td)[^>]*>([\s\S]*?)<\/\1>/g)].map((m) => stripTags(m[2])).filter((t) => t.length > 30);
+writeFile(
+  "search-index.json",
+  JSON.stringify([
+    ...work.map((w) => ({ t: w.title, k: "Case study", u: `${base}work/${w.slug}/`, p: [w.summary, ...passages(w.html)].filter(Boolean) })),
+    ...posts.map((x) => ({ t: x.title, k: "Post", u: `${base}writing/${x.slug}/`, p: [x.summary, ...passages(x.html)].filter(Boolean) })),
+  ])
+);
+
 // RSS
 const rss = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
@@ -453,7 +470,7 @@ ${posts
 writeFile("feed.xml", rss);
 
 // Sitemap
-const urls = ["", "work/", "writing/", "about/", "resume/", "contact/", ...work.map((w) => `work/${w.slug}/`), ...posts.map((p) => `writing/${p.slug}/`)];
+const urls = ["", "work/", "writing/", "about/", "resume/", "contact/", "deployed/", ...work.map((w) => `work/${w.slug}/`), ...posts.map((p) => `writing/${p.slug}/`)];
 writeFile(
   "sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${siteUrl}/${u}</loc></url>`).join("\n")}\n</urlset>`

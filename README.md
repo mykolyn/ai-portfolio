@@ -5,6 +5,7 @@ Personal portfolio for Michael Lin, Forward Deployed Engineer: an immersive home
 | Page | Audience | What's there |
 | --- | --- | --- |
 | `/` | Everyone (the wow page) | Live WebGL aurora hero, words that light up as you scroll, a pinned horizontal project reel, particle type you can move with the cursor, counters |
+| `/deployed/` | Everyone (second showpiece) | An interactive field notebook: a draggable messy desk, a sorting exercise, three working miniatures (real search over this site, rule-based triage, invoice matching), an eval gate and a live system diagram. Paper and ink that turn into a running system as you scroll |
 | `/work/` | Recruiters, hiring managers | Filterable case-study grid. Each project has its own page with metrics, stack and a link to the next project |
 | `/writing/` | Everyone | Blog with search, RSS, reading progress bar and a table of contents |
 | `/about/` | Recruiters | Summary card (role, stack, what I'm looking for), story, working principles, toolbox, testimonials |

@@ -1,0 +1,295 @@
+---
+title: Field notes: from mess to deployed
+description: An interactive field notebook by Michael Lin, forward deployed engineer. Dig through a customer's mess, sort what matters, try working miniatures, and watch it reach production.
+bodyClass: page-deployed
+styles: [deployed.css]
+fontUrl: https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap
+scripts: [deployed.js]
+---
+<svg class="fx-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<nav class="rail" aria-label="Chapters" data-rail>
+  <a href="#cover"><b>Cover</b><span>00</span></a>
+  <a href="#mess"><b>The mess</b><span>01</span></a>
+  <a href="#discovery"><b>Discovery</b><span>02</span></a>
+  <a href="#prototype"><b>Prototype</b><span>03</span></a>
+  <a href="#evals"><b>Evals</b><span>04</span></a>
+  <a href="#production"><b>Production</b><span>05</span></a>
+</nav>
+
+<!-- ============================================================ 00 COVER -->
+<section id="cover" class="act front" data-act data-tone="paper">
+  <div class="container front__inner">
+    <p class="hand front__date">Field notes · vol. 1</p>
+    <h1 class="front__title">From a customer’s <span class="scribble">mess<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 30 C 60 8, 110 36, 160 20 S 250 10, 296 26"/></svg></span><br>to a system that <em>runs.</em></h1>
+    <p class="front__lede">I’m {{name}}, a forward deployed engineer. This page is the job, start to finish. Scroll through it, and touch everything.</p>
+    <div class="front__actions">
+      <a class="btn btn--primary" href="#mess">Open the notebook <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--ghost" href="{{base}}resume/">Skip to résumé</a>
+      <a class="btn btn--ghost" href="{{base}}work/">Case studies</a>
+    </div>
+
+    <figure class="thesis sketch" aria-label="A tangle of lines becomes three tidy connected boxes">
+      <svg viewBox="0 0 760 220" role="img" aria-hidden="true">
+        <path class="draw ink" pathLength="1" data-tangle d=""/>
+        <path class="draw ink ink--accent" pathLength="1" style="--delay:.9s" d="M300 112 C 330 96, 360 124, 396 108 M380 94 L398 108 L378 122"/>
+        <g class="thesis__boxes">
+          <rect class="draw ink" pathLength="1" style="--delay:1.3s" x="430" y="74" width="84" height="70" rx="6"/>
+          <rect class="draw ink" pathLength="1" style="--delay:1.5s" x="546" y="74" width="84" height="70" rx="6"/>
+          <rect class="draw ink" pathLength="1" style="--delay:1.7s" x="662" y="74" width="84" height="70" rx="6"/>
+          <path class="draw ink" pathLength="1" style="--delay:1.9s" d="M514 109 H546 M630 109 H662"/>
+          <path class="draw ink ink--accent" pathLength="1" style="--delay:2.1s" d="M452 112 l12 12 l26 -30 M568 112 l12 12 l26 -30 M684 112 l12 12 l26 -30"/>
+        </g>
+      </svg>
+      <figcaption class="hand">day 1 <span aria-hidden="true">⟶</span> day 60</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ 01 THE MESS -->
+<section id="mess" class="act mess" data-act data-tone="paper">
+  <div class="container">
+    <header class="act__head">
+      <p class="act__num hand">01</p>
+      <h2 class="act__title">The mess</h2>
+      <p class="act__lede">Every engagement starts on someone’s desk. This one belongs to a clinic’s nurse line. The brief says “build a chatbot.” <strong>Drag things around.</strong> The real problem is rarely on top.</p>
+    </header>
+
+    <div class="desk" data-desk aria-label="A cluttered desk. Drag items to look underneath.">
+      <svg class="desk__ring sketch" viewBox="0 0 120 120" aria-hidden="true" style="--x:71%;--y:58%"><circle class="ink" cx="60" cy="60" r="44"/><path class="ink" d="M22 72 a44 44 0 0 0 70 22"/></svg>
+
+      <article class="item doc" data-drag style="--x:6%;--y:8%;--r:-4deg">
+        <p class="doc__stamp mono">SPEC v3 · FINAL (2)</p>
+        <h3>AI chatbot for patients</h3>
+        <i></i><i></i><i style="width:70%"></i><i></i><i style="width:45%"></i>
+        <p class="hand doc__note">who asked for this?</p>
+      </article>
+
+      <article class="item sheet" data-drag style="--x:40%;--y:4%;--r:3deg">
+        <p class="mono sheet__name">msgs_per_day.xlsx</p>
+        <table aria-label="Messages per day">
+          <tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th></tr>
+          <tr><td>3,102</td><td>2,987</td><td>3,412</td><td>3,240</td></tr>
+          <tr><td>31%</td><td>34%</td><td class="circled">36%</td><td>33%</td></tr>
+        </table>
+        <p class="hand sheet__note">↑ need a triage note</p>
+      </article>
+
+      <article class="item inbox" data-drag style="--x:70%;--y:10%;--r:-2deg">
+        <svg viewBox="0 0 120 80" aria-hidden="true"><rect class="ink" x="6" y="10" width="108" height="64" rx="4"/><path class="ink" d="M6 14 L60 50 L114 14"/></svg>
+        <p><strong>3,412</strong> unread</p>
+      </article>
+
+      <article class="item sticky sticky--blue" data-drag style="--x:8%;--y:56%;--r:5deg">
+        <p class="hand">Dr. P:<br>“just make it <u>faster</u>”</p>
+      </article>
+
+      <article class="item phone" data-drag style="--x:82%;--y:46%;--r:7deg">
+        <p class="mono">09:41</p>
+        <p><strong>7</strong> missed calls</p>
+        <p class="dim">Nurse line</p>
+      </article>
+
+      <!-- the insight hides under the pink note -->
+      <article class="item sticky sticky--yellow insight" data-insight style="--x:43%;--y:50%;--r:-3deg">
+        <p class="hand">Nurses re-type <u>every</u> message into 2 systems!!</p>
+      </article>
+      <article class="item sticky sticky--pink" data-drag data-cover style="--x:42%;--y:48%;--r:4deg">
+        <p class="hand">Ask IT about SSO<br>(again)</p>
+      </article>
+
+      <article class="item sticky sticky--yellow" data-drag style="--x:25%;--y:66%;--r:-7deg">
+        <p class="hand">URGENT??<br>portal msgs</p>
+      </article>
+
+      <p class="desk__hint hand" data-desk-hint>psst… try the pink one <span aria-hidden="true">↗</span></p>
+    </div>
+
+    <aside class="margin-note" data-found hidden>
+      <p class="hand margin-note__big">There it is.</p>
+      <p>The spec asked for a patient chatbot. The desk says the nurses are drowning in copy-paste. <strong>That’s the problem worth solving</strong>, and it wasn’t in any document.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ 02 DISCOVERY -->
+<section id="discovery" class="act discovery" data-act data-tone="paper">
+  <div class="container">
+    <header class="act__head">
+      <p class="act__num hand">02</p>
+      <h2 class="act__title">Discovery</h2>
+      <p class="act__lede">A week of shadowing produces a pile of asks. Most of the job is deciding which ones matter. <strong>Sort these.</strong> Drag a card to a tray, or tap a card and then a tray.</p>
+    </header>
+
+    <div class="sorter" data-sorter>
+      <ul class="sorter__pile" data-pile aria-label="Unsorted asks">
+        <li><button class="ask" data-ask="real" data-why="This is the pain. Roughly a third of a shift goes here.">“We copy each message into two systems by hand.”</button></li>
+        <li><button class="ask" data-ask="noise" data-why="Fun, but nobody’s shift gets shorter.">“Can the chatbot have a friendly name?”</button></li>
+        <li><button class="ask" data-ask="real" data-why="A structured draft here is where the hours come back.">“A third of messages need a triage note first.”</button></li>
+        <li><button class="ask" data-ask="later" data-why="Useful once there’s something worth charting.">“Leadership wants a dashboard with charts.”</button></li>
+        <li><button class="ask" data-ask="noise" data-why="A different project with a different owner.">“While you’re here, could it do billing too?”</button></li>
+        <li><button class="ask" data-ask="later" data-why="Real, but about 4% of volume. Second release.">“Some messages come in Spanish.”</button></li>
+      </ul>
+      <div class="sorter__trays">
+        <div class="tray" data-tray="real" role="button" tabindex="0"><span class="tray__label">Real problem</span><span class="tray__hint hand">build this first</span><ul></ul></div>
+        <div class="tray" data-tray="later" role="button" tabindex="0"><span class="tray__label">Later</span><span class="tray__hint hand">worth doing, not yet</span><ul></ul></div>
+        <div class="tray" data-tray="noise" role="button" tabindex="0"><span class="tray__label">Noise</span><span class="tray__hint hand">say no, kindly</span><ul></ul></div>
+      </div>
+      <p class="sorter__result" data-sort-result aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INTERLUDE -->
+<section class="act tighten" data-act data-tone="blueprint" data-tighten aria-label="The sketch becomes a plan">
+  <div class="tighten__sticky">
+    <div class="container">
+      <p class="tighten__caption"><span class="hand">a sketch…</span><span class="mono">…becomes a plan.</span></p>
+      <div class="tighten__row">
+        <div class="tbox" style="--r:-5deg;--tx:-14px;--ty:10px"><span class="hand">read msg</span><span class="mono">INGEST</span></div>
+        <i class="tarrow"></i>
+        <div class="tbox" style="--r:4deg;--tx:6px;--ty:-16px"><span class="hand">draft note</span><span class="mono">EXTRACT</span></div>
+        <i class="tarrow"></i>
+        <div class="tbox" style="--r:-3deg;--tx:10px;--ty:14px"><span class="hand">nurse checks</span><span class="mono">REVIEW</span></div>
+        <i class="tarrow"></i>
+        <div class="tbox" style="--r:6deg;--tx:-8px;--ty:-8px"><span class="hand">file it (once!)</span><span class="mono">WRITE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 03 PROTOTYPE -->
+<section id="prototype" class="act prototype" data-act data-tone="blueprint">
+  <div class="container">
+    <header class="act__head">
+      <p class="act__num mono">03</p>
+      <h2 class="act__title">The prototype</h2>
+      <p class="act__lede">Within days there’s something to poke at. These three miniatures run entirely in your browser. <strong>They’re illustrative:</strong> small, honest stand-ins for the kinds of systems I build.</p>
+    </header>
+
+    <div class="bench">
+      <!-- A. search -->
+      <article class="inst" data-search data-index="{{base}}search-index.json">
+        <header class="inst__head"><span class="mono">A · RETRIEVAL</span><span class="tag">real search, this site</span></header>
+        <h3>Ask my notebook</h3>
+        <p class="inst__desc">A real ranking algorithm (BM25) over every post and case study on this site. Answers come with their source.</p>
+        <label class="inst__field"><span class="sr-only">Search query</span><input type="search" placeholder="e.g. how do you show uncertainty?" data-q autocomplete="off"></label>
+        <div class="chips" data-q-chips>
+          <button class="chip">evals in CI</button><button class="chip">confidence scores</button><button class="chip">small model routing</button><button class="chip">human approval</button>
+        </div>
+        <ol class="results" data-results aria-live="polite"></ol>
+      </article>
+
+      <!-- B. triage -->
+      <article class="inst" data-triage>
+        <header class="inst__head"><span class="mono">B · TRIAGE</span><span class="tag tag--sim">simulated: rules, not a model</span></header>
+        <h3>Draft a triage note</h3>
+        <p class="inst__desc">Type a patient message. It drafts urgency and routing, and shows the words that drove the call.</p>
+        <label class="inst__field"><span class="sr-only">Patient message</span><textarea rows="3" data-msg>I've had chest pain and shortness of breath since this morning. I take lisinopril.</textarea></label>
+        <div class="chips" data-msg-chips>
+          <button class="chip" data-text="I've had chest pain and shortness of breath since this morning. I take lisinopril.">chest pain</button>
+          <button class="chip" data-text="My son has had a fever of 101 for 3 days and now a rash on his arms.">fever, 3 days</button>
+          <button class="chip" data-text="Can I get a refill of my metformin? I also need a form signed for work.">refill</button>
+          <button class="chip" data-text="Hi, just wanted to say thanks to the team!">thank-you</button>
+        </div>
+        <div class="note" data-note aria-live="polite"></div>
+      </article>
+
+      <!-- C. reconciliation -->
+      <article class="inst inst--wide" data-recon>
+        <header class="inst__head"><span class="mono">C · RECONCILIATION</span><span class="tag tag--sim">simulated data, real matching logic</span></header>
+        <h3>Match invoices to the bank feed</h3>
+        <p class="inst__desc">It proposes, with a reason. Nothing is written until you approve it.</p>
+        <div class="recon" data-recon-rows></div>
+        <p class="recon__tally mono" data-recon-tally aria-live="polite"></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 04 EVALS -->
+<section id="evals" class="act evals" data-act data-tone="night">
+  <div class="container">
+    <header class="act__head">
+      <p class="act__num mono">04</p>
+      <h2 class="act__title">Evals</h2>
+      <p class="act__lede">A demo proves it <em>can</em> work. A test set proves it <em>does</em>. Try shipping each prompt version and watch what the suite says. <span class="dim">(Illustrative data.)</span></p>
+    </header>
+
+    <div class="suite" data-suite>
+      <div class="suite__controls" role="group" aria-label="Prompt version">
+        <button class="vbtn is-active" data-v="0">prompt v1</button>
+        <button class="vbtn" data-v="1">prompt v2</button>
+        <button class="vbtn" data-v="2">prompt v3</button>
+      </div>
+      <div class="suite__panel">
+        <div class="suite__grid" data-cases aria-hidden="true"></div>
+        <div class="suite__read">
+          <p class="suite__score"><span data-score>0</span><small>/ 24 passing</small></p>
+          <p class="suite__legend mono"><i class="dot dot--pass"></i>pass <i class="dot dot--fail"></i>fail <i class="dot dot--flag"></i>red-flag case</p>
+          <p class="suite__verdict" data-verdict aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 05 PRODUCTION -->
+<section id="production" class="act production" data-act data-tone="live">
+  <div class="container">
+    <header class="act__head">
+      <p class="act__num mono">05</p>
+      <h2 class="act__title">Production</h2>
+      <p class="act__lede">The desk from page one, sixty days later. Messages flow in, a draft is ready before the nurse opens it, and every correction becomes a new test.</p>
+    </header>
+
+    <figure class="system" data-system>
+      <svg viewBox="0 0 1000 330" role="img" aria-label="System diagram: messages flow through intake, extraction and the triage agent to nurse review, then into the record. Corrections loop back into the eval set.">
+        <defs>
+          <path id="flow-main" d="M70 120 H930"/>
+          <path id="flow-loop" d="M700 150 V250 H460 V150"/>
+        </defs>
+        <use href="#flow-main" class="wire"/>
+        <use href="#flow-loop" class="wire wire--loop"/>
+        <g class="pulses">
+          <circle r="5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#flow-main"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5s" begin="-1.7s" repeatCount="indefinite"><mpath href="#flow-main"/></animateMotion></circle>
+          <circle r="5"><animateMotion dur="5s" begin="-3.4s" repeatCount="indefinite"><mpath href="#flow-main"/></animateMotion></circle>
+          <circle r="4" class="pulse--loop"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#flow-loop"/></animateMotion></circle>
+        </g>
+        <g class="nodes">
+          <g transform="translate(20 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Messages</text></g>
+          <g transform="translate(220 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Extract</text></g>
+          <g transform="translate(410 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Triage agent</text></g>
+          <g transform="translate(630 90)" class="node--human"><rect width="140" height="60" rx="10"/><text x="70" y="36">Nurse review</text></g>
+          <g transform="translate(840 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Record</text></g>
+          <g transform="translate(510 260)" class="node--eval"><rect width="140" height="50" rx="10"/><text x="70" y="31">Eval set</text></g>
+        </g>
+        <text class="wire-label" x="716" y="205">corrections</text>
+      </svg>
+    </figure>
+
+    <dl class="vitals">
+      <div><dt>Drafted today</dt><dd data-tick="2841">2,841</dd></div>
+      <div><dt>Median draft time</dt><dd>1.8s</dd></div>
+      <div><dt>Eval suite</dt><dd class="ok">passing</dd></div>
+      <div><dt>Writes without approval</dt><dd>0</dd></div>
+    </dl>
+    <p class="vitals__note mono dim">Illustrative figures for an illustrative system.</p>
+
+    <div class="finale">
+      <h2 class="finale__title">That’s the job.<br><em>I’d like to do it for you.</em></h2>
+      <div class="front__actions">
+        <a class="btn btn--primary" href="{{base}}contact/" data-magnetic>Get in touch <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="{{base}}resume/">Résumé</a>
+        <a class="btn btn--ghost" href="{{base}}work/">Case studies</a>
+        <a class="btn btn--ghost" href="{{base}}">The other homepage</a>
+      </div>
+    </div>
+  </div>
+</section>
