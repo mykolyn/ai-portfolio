@@ -9,6 +9,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const body = document.body;
 
 requestAnimationFrame(() => body.classList.add("is-loaded"));
+// Once a line has drawn itself, drop the dash trick so long paths render to their very end.
+document.addEventListener("animationend", (e) => { if (e.target.classList?.contains("draw")) e.target.classList.add("is-drawn"); });
 
 /* ======================================================== tones + scroll */
 const TONES = {
@@ -83,18 +85,23 @@ if (!reduceMotion) {
   }, 240);
 }
 
-/* ======================================================== cover: the tangle */
-const tangle = $("[data-tangle]");
-if (tangle) {
+/* ======================================================== cover: the thread */
+// One continuous line: a tangle that unravels, calms into a wave, then runs straight.
+const thread = $("[data-thread]");
+if (thread) {
   let s = 11;
   const rand = () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646;
-  const pts = Array.from({ length: 26 }, () => [20 + rand() * 250, 22 + rand() * 176]);
+  const pts = Array.from({ length: 34 }, () => [14 + rand() * 300, 12 + rand() * 176]);
+  for (let x = 340; x <= 780; x += 20) {
+    const u = (x - 340) / 440;
+    pts.push([x, 100 + 62 * Math.pow(1 - u, 1.7) * Math.sin(u * 15 + 1.2)]);
+  }
   let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
   for (let k = 1; k < pts.length - 1; k++) {
     const mx = (pts[k][0] + pts[k + 1][0]) / 2, my = (pts[k][1] + pts[k + 1][1]) / 2;
     d += ` Q${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`;
   }
-  tangle.setAttribute("d", d);
+  thread.setAttribute("d", d + " L800 100 H1062");
 }
 
 /* ======================================================== 01 the desk */
@@ -125,7 +132,7 @@ if (desk) {
   $$("[data-drag]", desk).forEach((el) => {
     el.tabIndex = 0;
     el.setAttribute("role", "button");
-    el.setAttribute("aria-label", `${el.textContent.trim().replace(/\s+/g, " ").slice(0, 60)}. Draggable: use arrow keys to move.`);
+    el.setAttribute("aria-label", `${el.dataset.label || el.textContent.trim().replace(/\s+/g, " ").slice(0, 60)}. Draggable: use arrow keys to move.`);
     let sx = 0, sy = 0, ox = 0, oy = 0, active = false;
     el.addEventListener("pointerdown", (e) => {
       active = true; sx = e.clientX; sy = e.clientY; ox = el._dx || 0; oy = el._dy || 0;

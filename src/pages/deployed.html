@@ -24,29 +24,29 @@ scripts: [deployed.js]
 
 <!-- ============================================================ 00 COVER -->
 <section id="cover" class="act front" data-act data-tone="paper">
-  <div class="container front__inner">
-    <p class="hand front__date">Field notes · vol. 1</p>
-    <h1 class="front__title">From a customer’s<br><span class="scribble">mess<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" d="M4 30 C 60 8, 110 36, 160 20 S 250 10, 296 26"/></svg></span> to a system<br>that <em>runs.</em></h1>
-    <p class="front__lede">I’m {{name}}, a forward deployed engineer. This page is the job, start to finish. Scroll through it, and touch everything.</p>
-    <div class="front__actions">
-      <a class="btn btn--primary" href="#mess">Open the notebook <span aria-hidden="true">↓</span></a>
-      <a class="btn btn--ghost" href="{{base}}resume/">Skip to résumé</a>
-      <a class="btn btn--ghost" href="{{base}}work/">Case studies</a>
+  <div class="container">
+    <p class="front__meta"><span>Field notes · Vol. 1</span><span>{{name}}, {{tagline}}</span><span>Ch. 00 — 05</span></p>
+    <h1 class="front__title">From a customer’s <span class="scribble">mess<svg viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path class="draw" pathLength="1" style="--delay:.5s" d="M4 30 C 60 8, 110 36, 160 20 S 250 10, 296 26"/></svg></span><br>to a system that <em>runs.</em></h1>
+    <div class="front__row">
+      <p class="front__lede">I’m {{name}}, a forward deployed engineer. This page is the job, start to finish. Scroll through it, and touch everything.</p>
+      <div class="front__actions">
+        <a class="btn btn--primary" href="#mess">Open the notebook <span aria-hidden="true">↓</span></a>
+        <a class="btn btn--ghost" href="{{base}}resume/">Résumé</a>
+        <a class="btn btn--ghost" href="{{base}}work/">Case studies</a>
+      </div>
     </div>
 
-    <figure class="thesis sketch" aria-label="A tangle of lines becomes three tidy connected boxes">
-      <svg viewBox="0 0 760 220" role="img" aria-hidden="true">
-        <path class="draw ink" pathLength="1" data-tangle d=""/>
-        <path class="draw ink ink--accent" pathLength="1" style="--delay:.9s" d="M300 112 C 330 96, 360 124, 396 108 M380 94 L398 108 L378 122"/>
-        <g class="thesis__boxes">
-          <rect class="draw ink" pathLength="1" style="--delay:1.3s" x="430" y="74" width="84" height="70" rx="6"/>
-          <rect class="draw ink" pathLength="1" style="--delay:1.5s" x="546" y="74" width="84" height="70" rx="6"/>
-          <rect class="draw ink" pathLength="1" style="--delay:1.7s" x="662" y="74" width="84" height="70" rx="6"/>
-          <path class="draw ink" pathLength="1" style="--delay:1.9s" d="M514 109 H546 M630 109 H662"/>
-          <path class="draw ink ink--accent" pathLength="1" style="--delay:2.1s" d="M452 112 l12 12 l26 -30 M568 112 l12 12 l26 -30 M684 112 l12 12 l26 -30"/>
+    <figure class="thesis" aria-label="A tangled line unravels, straightens, and runs through three ticked boxes">
+      <svg viewBox="0 0 1200 200" aria-hidden="true">
+        <path class="draw ink sketch" pathLength="1" style="--delay:.3s;--dur:3.4s" data-thread d=""/>
+        <g>
+          <rect class="draw ink thesis__box" pathLength="1" style="--delay:2.5s" x="800" y="64" width="100" height="72" rx="7"/>
+          <rect class="draw ink thesis__box" pathLength="1" style="--delay:2.7s" x="930" y="64" width="100" height="72" rx="7"/>
+          <rect class="draw ink thesis__box" pathLength="1" style="--delay:2.9s" x="1060" y="64" width="100" height="72" rx="7"/>
+          <path class="draw ink ink--accent" pathLength="1" style="--delay:3.3s;--dur:.9s" d="M830 102 l14 14 l28 -34 M960 102 l14 14 l28 -34 M1090 102 l14 14 l28 -34"/>
         </g>
       </svg>
-      <figcaption class="hand">day 1 <span aria-hidden="true">⟶</span> day 60</figcaption>
+      <figcaption class="thesis__cap hand"><span>day 1: the mess</span><span>day 60: in production</span></figcaption>
     </figure>
   </div>
 </section>
@@ -61,16 +61,19 @@ scripts: [deployed.js]
     </header>
 
     <div class="desk" data-desk aria-label="A cluttered desk. Drag items to look underneath.">
-      <svg class="desk__ring sketch" viewBox="0 0 120 120" aria-hidden="true" style="--x:71%;--y:58%"><circle class="ink" cx="60" cy="60" r="44"/><path class="ink" d="M22 72 a44 44 0 0 0 70 22"/></svg>
+      <svg class="desk__ring" viewBox="0 0 120 120" aria-hidden="true" style="--x:63%;--y:57%"><circle class="ink" cx="60" cy="60" r="44"/><path class="ink" d="M22 72 a44 44 0 0 0 70 22"/></svg>
+      <div class="item cup" data-drag data-label="Coffee cup" style="--x:63.2%;--y:57.4%;--r:0deg"></div>
+      <div class="item pen" data-drag data-label="Pen" style="--x:60%;--y:88%;--r:-14deg"></div>
+      <svg class="item clip" data-drag data-label="Paperclip" viewBox="0 0 34 82" style="--x:31%;--y:42%;--r:24deg"><path d="M9 22 V58 a8 8 0 0 0 16 0 V16 a11 11 0 0 0 -22 0 V60 a14 14 0 0 0 28 0 V26"/></svg>
 
-      <article class="item doc" data-drag style="--x:6%;--y:8%;--r:-4deg">
+      <article class="item doc" data-drag style="--x:4%;--y:7%;--r:-4deg">
         <p class="doc__stamp mono">SPEC v3 · FINAL (2)</p>
         <h3>AI chatbot for patients</h3>
         <i></i><i></i><i style="width:70%"></i><i></i><i style="width:45%"></i>
         <p class="hand doc__note">who asked for this?</p>
       </article>
 
-      <article class="item sheet" data-drag style="--x:40%;--y:4%;--r:3deg">
+      <article class="item sheet" data-drag style="--x:33%;--y:5%;--r:3deg">
         <p class="mono sheet__name">msgs_per_day.xlsx</p>
         <table aria-label="Messages per day">
           <tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th></tr>
@@ -80,30 +83,30 @@ scripts: [deployed.js]
         <p class="hand sheet__note">↑ need a triage note</p>
       </article>
 
-      <article class="item inbox" data-drag style="--x:70%;--y:10%;--r:-2deg">
+      <article class="item inbox" data-drag style="--x:66%;--y:8%;--r:-2deg">
         <svg viewBox="0 0 120 80" aria-hidden="true"><rect class="ink" x="6" y="10" width="108" height="64" rx="4"/><path class="ink" d="M6 14 L60 50 L114 14"/></svg>
         <p><strong>3,412</strong> unread</p>
       </article>
 
-      <article class="item sticky sticky--blue" data-drag style="--x:8%;--y:56%;--r:5deg">
+      <article class="item sticky sticky--blue" data-drag style="--x:6%;--y:55%;--r:5deg">
         <p class="hand">Dr. P:<br>“just make it <u>faster</u>”</p>
       </article>
 
-      <article class="item phone" data-drag style="--x:82%;--y:46%;--r:7deg">
+      <article class="item phone" data-drag style="--x:85%;--y:38%;--r:7deg">
         <p class="mono">09:41</p>
         <p><strong>7</strong> missed calls</p>
         <p class="dim">Nurse line</p>
       </article>
 
       <!-- the insight hides under the pink note -->
-      <article class="item sticky sticky--yellow insight" data-insight style="--x:43%;--y:50%;--r:-3deg">
+      <article class="item sticky sticky--yellow insight" data-insight style="--x:43.6%;--y:44.4%;--r:-3deg">
         <p class="hand">Nurses re-type <u>every</u> message into 2 systems!!</p>
       </article>
-      <article class="item sticky sticky--pink" data-drag data-cover style="--x:42%;--y:48%;--r:4deg">
+      <article class="item sticky sticky--pink" data-drag data-cover style="--x:43%;--y:43%;--r:4deg">
         <p class="hand">Ask IT about SSO<br>(again)</p>
       </article>
 
-      <article class="item sticky sticky--yellow" data-drag style="--x:25%;--y:66%;--r:-7deg">
+      <article class="item sticky sticky--yellow" data-drag style="--x:23%;--y:63%;--r:-7deg">
         <p class="hand">URGENT??<br>portal msgs</p>
       </article>
 
@@ -249,11 +252,13 @@ scripts: [deployed.js]
     </header>
 
     <figure class="system" data-system>
+      <figcaption class="system__bar mono"><span>nurse-line / production</span><span class="ok"><span class="status-dot" aria-hidden="true"></span>live</span></figcaption>
       <svg viewBox="0 0 1000 330" role="img" aria-label="System diagram: messages flow through intake, extraction and the triage agent to nurse review, then into the record. Corrections loop back into the eval set.">
         <defs>
           <path id="flow-main" d="M70 120 H930"/>
           <path id="flow-loop" d="M700 150 V250 H460 V150"/>
         </defs>
+        <use href="#flow-main" class="wire wire--glow"/>
         <use href="#flow-main" class="wire"/>
         <use href="#flow-loop" class="wire wire--loop"/>
         <g class="pulses">
@@ -263,11 +268,11 @@ scripts: [deployed.js]
           <circle r="4" class="pulse--loop"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#flow-loop"/></animateMotion></circle>
         </g>
         <g class="nodes">
-          <g transform="translate(20 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Messages</text></g>
-          <g transform="translate(220 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Extract</text></g>
-          <g transform="translate(410 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Triage agent</text></g>
-          <g transform="translate(630 90)" class="node--human"><rect width="140" height="60" rx="10"/><text x="70" y="36">Nurse review</text></g>
-          <g transform="translate(840 90)"><rect width="140" height="60" rx="10"/><text x="70" y="36">Record</text></g>
+          <g transform="translate(20 84)"><rect width="140" height="72" rx="10"/><text x="70" y="32">Messages</text><text class="sub" x="70" y="52">portal inbox</text></g>
+          <g transform="translate(220 84)"><rect width="140" height="72" rx="10"/><text x="70" y="32">Extract</text><text class="sub" x="70" y="52">symptoms · meds</text></g>
+          <g transform="translate(410 84)"><rect width="140" height="72" rx="10"/><text x="70" y="32">Triage agent</text><text class="sub" x="70" y="52">draft + evidence</text></g>
+          <g transform="translate(630 84)" class="node--human"><rect width="140" height="72" rx="10"/><text x="70" y="32">Nurse review</text><text class="sub" x="70" y="52">one keystroke</text></g>
+          <g transform="translate(840 84)"><rect width="140" height="72" rx="10"/><text x="70" y="32">Record</text><text class="sub" x="70" y="52">written once</text></g>
           <g transform="translate(510 260)" class="node--eval"><rect width="140" height="50" rx="10"/><text x="70" y="31">Eval set</text></g>
         </g>
         <text class="wire-label" x="716" y="205">corrections</text>
